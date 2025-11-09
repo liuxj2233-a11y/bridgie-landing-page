@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color system to elegant, warm, luxury aesthetic with Hamptons-inspired palette */
+  --background: #fdfbf8;
+  --foreground: #8d404c;
+  --card: #ffffff;
+  --card-foreground: #8d404c;
+  --popover: #ffffff;
+  --popover-foreground: #8d404c;
+  --primary: #e8c2c0;
+  --primary-foreground: #8d404c;
+  --secondary: #f5eeeb;
+  --secondary-foreground: #8d404c;
+  --muted: #e8deda;
+  --muted-foreground: #a0605c;
+  --accent: #e8c2c0;
+  --accent-foreground: #8d404c;
+  --destructive: #dc2626;
+  --destructive-foreground: #fdfbf8;
+  --border: #e8deda;
+  --input: #f5eeeb;
+  --ring: #8d404c;
+  --chart-1: #e8c2c0;
+  --chart-2: #d4a39a;
+  --chart-3: #c08574;
+  --chart-4: #a0605c;
+  --chart-5: #8d404c;
+  --radius: 0.375rem;
+  --sidebar: #fdfbf8;
+  --sidebar-foreground: #8d404c;
+  --sidebar-primary: #e8c2c0;
+  --sidebar-primary-foreground: #8d404c;
+  --sidebar-accent: #f5eeeb;
+  --sidebar-accent-foreground: #8d404c;
+  --sidebar-border: #e8deda;
+  --sidebar-ring: #8d404c;
+}
+
+.dark {
+  --background: #1a1515;
+  --foreground: #f5e6e3;
+  --card: #2a2420;
+  --card-foreground: #f5e6e3;
+  --popover: #2a2420;
+  --popover-foreground: #f5e6e3;
+  --primary: #d4a39a;
+  --primary-foreground: #1a1515;
+  --secondary: #3d3530;
+  --secondary-foreground: #f5e6e3;
+  --muted: #4d4540;
+  --muted-foreground: #c0a09a;
+  --accent: #d4a39a;
+  --accent-foreground: #1a1515;
+  --destructive: #ef4444;
+  --destructive-foreground: #1a1515;
+  --border: #4d4540;
+  --input: #3d3530;
+  --ring: #d4a39a;
+  --chart-1: #d4a39a;
+  --chart-2: #c08574;
+  --chart-3: #a0605c;
+  --chart-4: #8d404c;
+  --chart-5: #6d2c35;
+  --sidebar: #1a1515;
+  --sidebar-foreground: #f5e6e3;
+  --sidebar-primary: #d4a39a;
+  --sidebar-primary-foreground: #1a1515;
+  --sidebar-accent: #3d3530;
+  --sidebar-accent-foreground: #f5e6e3;
+  --sidebar-border: #4d4540;
+  --sidebar-ring: #d4a39a;
+}
+
+@theme inline {
+  /* Updated fonts to use Playfair Display for serif and Lato for sans-serif */
+  --font-sans: "Lato", "Lato Fallback", sans-serif;
+  --font-serif: "Playfair Display", "Playfair Display Fallback", serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  /* Applied elegant serif styling for all headings with bold weight and burgundy color */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif font-bold text-foreground;
+  }
+
+  /* Global text color override for maximum readability - all primary text elements default to deep burgundy */
+  p,
+  span,
+  li,
+  a {
+    @apply font-sans font-normal text-foreground leading-relaxed;
+  }
+}
+
+/* Added separator ornament utility for luxury aesthetic */
+@layer components {
+  .separator-ornament {
+    @apply h-1 w-16 bg-gradient-to-r from-transparent via-primary to-transparent mx-auto;
+  }
+}
